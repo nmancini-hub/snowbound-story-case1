@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E1B2C">
+<meta name="description" content="A self-contained fifth-grade literary investigation game for Home Alone Week. Practice character types, conflicts, plot, and text evidence.">
+<title>Snowbound Story Case | Home Alone Week Bonus Mission</title>
+<style>
+:root{
+  --night:#0E1B2C;
+  --teal:#1F4E5F;
+  --gold:#E8A33D;
+  --cream:#F4EBD9;
+  --brick:#B5432B;
+  --ink:#172737;
+  --muted:#526574;
+  --paper:#FFF9EF;
+  --line:#C8C4B7;
+  --good:#1D644B;
+  --good-bg:#E3F2E8;
+  --bad:#8C2E24;
+  --bad-bg:#F9E9E5;
+  --info-bg:#E7EFF1;
+  --radius:18px;
+  --radius-sm:10px;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:24px; --space-6:32px; --space-7:48px;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --ease:180ms ease-out;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5}
+button{font:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.55}
+.skip-link{position:absolute;left:12px;top:-60px;background:var(--gold);color:var(--night);padding:10px 14px;z-index:99;font-weight:800;border-radius:8px}
+.skip-link:focus{top:12px}
+.topbar{position:relative;z-index:10;background:var(--night);color:var(--cream);border-bottom:1px solid rgba(244,235,217,.18)}
+.topbar-inner{max-width:1240px;margin:auto;min-height:68px;padding:10px 22px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:38px;height:38px;flex:none}
+.brand-name{font:700 13px/1.25 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}
+.brand-sub{font-size:13px;color:#C9D3D7;letter-spacing:.02em}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.utility-btn{border:1px solid rgba(244,235,217,.35);background:transparent;color:var(--cream);padding:9px 12px;border-radius:999px;font-size:14px;font-weight:650;cursor:pointer;transition:background var(--ease),transform var(--ease),border-color var(--ease)}
+.utility-btn:hover{background:rgba(244,235,217,.12);border-color:var(--gold);transform:translateY(-1px)}
+.utility-btn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.shell{max-width:1240px;margin:0 auto 48px;padding:0 22px}
+.scene{height:256px;position:relative;overflow:hidden;background:#0E1B2C;border-bottom:3px solid var(--gold);isolation:isolate}
+.scene svg.landscape{width:100%;height:100%;display:block}
+@keyframes lanternPulse{from{opacity:.34}to{opacity:.66}}
+@keyframes pineDrift{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+@keyframes panelArrive{from{opacity:.84;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sealReveal{from{opacity:.72;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+.scene svg .window-aura{animation:lanternPulse 7s ease-in-out infinite alternate}
+.scene svg .far-pines{animation:pineDrift 24s ease-in-out infinite alternate}
+.content-panel{animation:panelArrive 240ms ease-out}
+.badge-medal{animation:sealReveal 420ms ease-out}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,27,44,.44),transparent 55%,rgba(14,27,44,.16));pointer-events:none}
+.scene-copy{position:absolute;left:clamp(22px,5vw,72px);top:29px;z-index:2;color:var(--cream);max-width:650px;text-shadow:0 2px 12px rgba(0,0,0,.28);padding:10px 16px 12px;background:linear-gradient(90deg,rgba(14,27,44,.82),rgba(14,27,44,.52));border-left:3px solid var(--gold);border-radius:0 12px 12px 0}
+.kicker{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--gold);margin-bottom:7px}
+.scene-copy h1{font:700 clamp(29px,4vw,48px)/1.05 var(--serif);letter-spacing:.045em;margin:0 0 8px;max-width:650px}
+.scene-copy p{font-size:16px;max-width:560px;color:#F4EBD9;margin:0}
+.content-panel{position:relative;z-index:3;max-width:1120px;margin:-32px auto 0;background:var(--cream);border:1px solid #D7CCB7;border-top:4px solid var(--gold);border-radius:20px 20px 14px 14px;padding:clamp(18px,3vw,34px);min-height:350px}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:20px}
+.eyebrow{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--brick);font-weight:850}
+h2{font:700 clamp(24px,3vw,32px)/1.16 var(--serif);color:var(--night);margin:4px 0 8px}
+h3{font:700 20px/1.25 var(--serif);color:var(--night);margin:0 0 8px}
+p{margin:0 0 12px}
+.lede{font-size:18px;max-width:780px;color:#314455}
+.small-note{font-size:16px;color:var(--muted)}
+.rule{height:1px;background:#CEC6B7;margin:22px 0}
+.btn{border:2px solid transparent;border-radius:999px;padding:12px 19px;min-height:48px;font-size:16px;line-height:1.2;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;transition:transform var(--ease),background var(--ease),border-color var(--ease),color var(--ease)}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.btn-primary{background:var(--gold);color:var(--night);border-color:#D58D23}
+.btn-primary:hover:not(:disabled){background:#F2B754}
+.btn-secondary{background:var(--teal);color:white;border-color:var(--teal)}
+.btn-secondary:hover:not(:disabled){background:#286276}
+.btn-quiet{background:transparent;color:var(--night);border-color:#AEB9B8}
+.btn-quiet:hover:not(:disabled){background:#E8E2D5;border-color:var(--teal)}
+.btn-brick{background:var(--brick);color:white;border-color:#96341F}
+.btn-brick:hover:not(:disabled){background:#C55236}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.tag{display:inline-flex;align-items:center;gap:7px;border-radius:999px;background:#E3E9E6;color:var(--teal);font-size:13px;font-weight:800;letter-spacing:.04em;padding:5px 10px;text-transform:uppercase}
+.tag.gold{background:#F6E3BD;color:#6D4610}
+.tag.red{background:#F4DCD6;color:#792D21}
+.hero-grid{display:grid;grid-template-columns:1.4fr .85fr;gap:22px;align-items:stretch}
+.hero-story{padding:8px 0 4px}
+.hero-story h2{font-size:35px;max-width:620px}
+.hero-side{background:var(--night);color:var(--cream);padding:22px;border-radius:14px;position:relative;overflow:hidden;border-bottom:4px solid var(--gold)}
+.hero-side h3{color:var(--cream)}
+.hero-side p{color:#D6E0E1;font-size:16px}
+.hero-side .guide-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.guide-owl{width:74px;height:74px;flex:none}
+.objectives{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.objective{padding:14px 12px;background:#FFF9EF;border:1px solid #D9D1C2;border-radius:12px;min-height:110px}
+.objective b{display:block;color:var(--teal);font-size:15px;margin-bottom:5px}
+.objective span{font-size:16px;line-height:1.35;color:#465A68}
+.progress-wrap{background:#0E1B2C;color:var(--cream);padding:13px 18px;border-radius:12px;display:flex;align-items:center;gap:18px;margin-bottom:20px}
+.progress-label{font-size:14px;font-weight:750;white-space:nowrap}
+.progress-track{height:9px;background:#45545D;border-radius:99px;overflow:hidden;flex:1}
+.progress-fill{height:100%;background:var(--gold);width:0;transition:width 220ms ease-out;border-radius:99px}
+.progress-count{font-size:14px;color:#E9D5AE;white-space:nowrap}
+.mission-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mission-tile{position:relative;display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;background:#FFF9EF;border:1.5px solid #CDC8BA;border-radius:14px;padding:16px;text-align:left;color:var(--ink);cursor:pointer;min-height:108px;transition:transform var(--ease),border-color var(--ease),background var(--ease)}
+.mission-tile:hover:not(:disabled){transform:translateY(-2px);border-color:var(--teal);background:white}
+.mission-tile:disabled{opacity:1;cursor:not-allowed;background:#F0EADD}.mission-tile:disabled .mission-meta strong{color:#526574}.mission-tile:disabled .mission-status{color:#526574}
+.mission-tile.done{border-color:var(--good);background:#F0F7F1}
+.mission-symbol{width:52px;height:52px;border-radius:12px;background:var(--night);color:var(--gold);display:grid;place-items:center;font:700 21px var(--serif);border:1px solid #45606C}
+.mission-tile.done .mission-symbol{background:var(--good);color:white}
+.mission-meta strong{display:block;font:700 18px/1.2 var(--serif);color:var(--night)}
+.mission-meta small{font-size:15px;color:var(--muted)}
+.mission-status{font-size:13px;font-weight:800;color:var(--teal);white-space:nowrap}
+.chapter-banner{display:flex;align-items:center;gap:16px;background:var(--night);color:var(--cream);padding:17px;border-radius:14px;margin:14px 0 20px;border-left:5px solid var(--gold)}
+.chapter-number{font:700 29px/1 var(--serif);color:var(--gold);min-width:38px;text-align:center}
+.chapter-banner p{font-size:16px;color:#D6E0E1;margin:3px 0 0}
+.chapter-banner #finalEntry:disabled{background:#263D4C;color:var(--cream);border-color:#7A8D94;opacity:1}
+.chapter-number svg{width:30px;height:30px;display:block;margin:auto}
+.study-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.study-card{background:#FFF9EF;border:1px solid #CFC9BC;border-radius:12px;overflow:hidden}
+.study-card summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:850;color:var(--night);font-size:17px}
+.study-card summary::-webkit-details-marker{display:none}
+.study-card summary::after{content:"+";font-size:23px;color:var(--brick);font-weight:500}
+.study-card[open] summary::after{content:"−"}
+.study-content{padding:0 16px 16px;border-top:1px solid #E0D9CB;font-size:16px;color:#334958}
+.study-content p{margin:10px 0 0}
+.example-label{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--brick);font-weight:900}
+.plot-visual{background:var(--night);border-radius:14px;padding:16px;margin:8px 0 16px;color:var(--cream)}
+.plot-visual svg{width:100%;height:auto;display:block}
+.plot-legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:15px;color:#D5E0E2;margin-top:5px}
+.plot-legend b{color:var(--gold)}
+.passage{background:#FFF9EF;border-left:5px solid var(--gold);padding:17px 19px;border-radius:0 12px 12px 0;margin:10px 0 16px;color:#263D4E;font:17px/1.65 var(--serif)}
+.passage-label{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--brick);font-weight:900;margin-bottom:7px}
+.question-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;align-items:start}
+.question-card{background:#FFF9EF;border:1.5px solid #CFC8B9;border-radius:16px;padding:clamp(16px,2.5vw,26px)}
+.question-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.question-counter{font-size:14px;font-weight:850;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.question-prompt{font:700 clamp(20px,2.4vw,25px)/1.28 var(--serif);color:var(--night);margin:4px 0 16px}
+.question-context{font-size:16px;color:#465A68;background:#EDF2F0;padding:12px 14px;border-radius:10px;margin:0 0 16px}
+.answer-list{display:grid;gap:9px}
+.answer-btn{width:100%;text-align:left;background:white;border:1.5px solid #BFC7C2;border-radius:11px;padding:12px 14px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;color:#1D3344;font-size:16px;line-height:1.4;min-height:52px;transition:border-color var(--ease),background var(--ease),transform var(--ease)}
+.answer-btn:hover:not(:disabled){border-color:var(--teal);background:#F2F7F5;transform:translateX(2px)}
+.answer-letter{width:27px;height:27px;flex:none;border-radius:7px;background:#E6ECE9;color:var(--teal);font-weight:900;display:grid;place-items:center;font-size:14px}
+.answer-btn.correct{border-color:var(--good);background:var(--good-bg)}
+.answer-btn.correct .answer-letter{background:var(--good);color:white}
+.answer-btn.incorrect{border-color:var(--bad);background:var(--bad-bg)}
+.answer-btn.incorrect .answer-letter{background:var(--bad);color:white}
+.answer-btn:disabled{opacity:1;cursor:default}
+.feedback{margin-top:14px;padding:14px 16px;border-radius:11px;border-left:5px solid var(--teal);background:var(--info-bg);color:#1E3A4A}
+.feedback.good{background:var(--good-bg);border-color:var(--good);color:#174935}
+.feedback.try{background:#FFF0D7;border-color:#B67A19;color:#62420D}
+.feedback strong{display:block;font-size:16px;margin-bottom:4px}
+.feedback p{font-size:16px;margin:0 0 8px}
+.feedback .hint{font-style:italic}
+.side-rail{background:#E9E2D4;border-radius:14px;padding:15px;position:relative}
+.rail-title{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:var(--brick);margin-bottom:10px}
+.rail-step{display:flex;gap:10px;align-items:flex-start;margin:12px 0;color:#344A59;font-size:16px}
+.rail-dot{width:25px;height:25px;border-radius:50%;background:var(--teal);color:white;display:grid;place-items:center;font-size:13px;font-weight:900;flex:none}
+.guide-tip{border-top:1px solid #C9C0B0;padding-top:12px;margin-top:15px;display:flex;gap:10px;align-items:flex-start}
+.guide-tip svg{width:45px;height:45px;flex:none}
+.guide-tip p{font-size:14px;color:#405563;margin:0}
+.completion{background:var(--night);color:var(--cream);border-radius:16px;padding:25px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;border-bottom:5px solid var(--gold)}
+.completion h2{color:var(--cream);margin:4px 0 8px}
+.completion p{color:#D9E2E3}
+.badge-medal{width:90px;height:90px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:700 24px var(--serif);text-align:center;background:#1B3544}
+.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.result-box{background:#FFF9EF;border:1px solid #D5CDBE;border-radius:12px;padding:14px}
+.result-box b{display:block;font:700 26px var(--serif);color:var(--teal)}
+.result-box span{font-size:15px;color:var(--muted)}
+.skill-row{display:grid;grid-template-columns:150px 1fr 48px;gap:12px;align-items:center;margin:11px 0;font-size:16px}
+.skill-track{height:10px;background:#D8D4C8;border-radius:99px;overflow:hidden}
+.skill-fill{height:100%;background:var(--teal);border-radius:99px}
+.footer-note{color:#D7E0E2;text-align:center;font-size:14px;padding:18px 12px 0}
+.modal-backdrop{position:fixed;inset:0;background:rgba(7,17,28,.72);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--cream);color:var(--ink);max-width:760px;width:100%;max-height:86vh;overflow:auto;border-radius:18px;border-top:5px solid var(--gold);padding:24px;outline:none}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.close-btn{background:var(--night);color:var(--cream);border:0;border-radius:50%;width:42px;height:42px;font-size:23px;cursor:pointer;flex:none}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.swatch{border:1px solid rgba(0,0,0,.18);border-radius:8px;overflow:hidden;background:white}
+.swatch-color{height:54px}
+.swatch-label{font-size:14px;font-weight:800;padding:7px 6px;color:var(--ink)}
+.token-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px}
+.token-table th,.token-table td{border-bottom:1px solid #CDC6B8;padding:9px 8px;text-align:left;vertical-align:top}
+.token-table th{color:var(--teal);width:32%}
+.end-state{border:1.5px dashed #9DAEA9;padding:22px;border-radius:13px;text-align:center;color:#425867;background:#F9F5EC}
+.hidden{display:none!important}
+.noscript{padding:18px;background:#F9E9E5;color:#6D2019;text-align:center;font-weight:800}
+@media(max-width:850px){
+ .topbar-inner{padding:10px 14px}.shell{padding:0 14px}.scene{height:235px}.content-panel{margin-top:-23px}
+ .hero-grid{grid-template-columns:1fr}.hero-side{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+ .objectives{grid-template-columns:repeat(2,1fr)}.question-layout{grid-template-columns:1fr}.side-rail{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.rail-title{grid-column:1/-1}.guide-tip{grid-column:1/-1}
+}
+@media(max-width:600px){
+ body{font-size:16px}.topbar-inner{min-height:60px}.brand-name{font-size:11px}.brand-sub{font-size:12px}.brand-mark{width:32px;height:32px}.top-actions{gap:5px}.utility-btn{padding:8px 9px;font-size:13px}
+ .scene{height:220px}.scene-copy{left:12px;top:15px;right:12px;max-width:none;padding:9px 12px 10px;background:rgba(14,27,44,.78);border-radius:0 10px 10px 0}.scene-copy h1{font-size:31px}.scene-copy p{font-size:15px}.brand-sub{display:none}.brand-name{font-size:10px;letter-spacing:.05em;white-space:nowrap}.utility-btn{padding:7px 7px;font-size:12px}
+ .content-panel{padding:17px;margin-top:-18px}.panel-head{display:block}.hero-story h2{font-size:30px}
+ .objectives,.mission-grid,.study-grid{grid-template-columns:1fr}.objective{min-height:auto}.mission-tile{grid-template-columns:48px 1fr auto;padding:13px}.mission-symbol{width:44px;height:44px}
+ .progress-wrap{gap:9px;padding:11px}.progress-label,.progress-count{font-size:12px}.btn-row .btn{width:100%}.side-rail{grid-template-columns:1fr}.result-grid{grid-template-columns:repeat(2,1fr)}.completion{grid-template-columns:1fr}.badge-medal{width:72px;height:72px}.skill-row{grid-template-columns:112px 1fr 38px;gap:8px;font-size:14px}
+ .palette{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to activity</a>
+<noscript><div class="noscript">This activity needs JavaScript enabled in your browser. Ask your teacher to enable scripts or open the downloaded HTML in Chrome.</div></noscript>
+<header class="topbar">
+ <div class="topbar-inner">
+  <div class="brand" aria-label="Snowbound Story Case">
+   <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="A lantern icon">
+    <path d="M15 14h18l-2 24H17z" fill="none" stroke="#E8A33D" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M18 14c0-8 12-8 12 0M20 20h8v12h-8z" fill="#E8A33D" opacity=".22" stroke="#E8A33D" stroke-width="2"/>
+    <path d="M24 23c-3 4-2 7 0 8 3-2 3-5 0-8z" fill="#E8A33D"/>
+    <path d="M12 40h24" stroke="#E8A33D" stroke-width="2.4" stroke-linecap="round"/>
+   </svg>
+   <div><div class="brand-name">Snowbound Story Case</div><div class="brand-sub">Home Alone Week • Literary bonus mission</div></div>
+  </div>
+  <nav class="top-actions" aria-label="App tools">
+   <button class="utility-btn" id="fieldGuideBtn" type="button" title="Open the visual field guide" aria-label="Open visual field guide">Style guide</button>
+   <button class="utility-btn" id="soundBtn" type="button" aria-pressed="false">Sound: Off</button>
+   <button class="utility-btn" id="mapBtn" type="button" title="Open the case map" aria-label="Open case map">Map</button>
+  </nav>
+ </div>
+</header>
+<div class="shell">
+ <section class="scene" aria-label="Illustration of a snowy neighborhood house at night">
+  <svg class="landscape" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1B2C"/><stop offset=".66" stop-color="#1F4E5F"/><stop offset="1" stop-color="#284B59"/></linearGradient>
+    <radialGradient id="windowGlow"><stop offset="0" stop-color="#F6C56F" stop-opacity=".7"/><stop offset="1" stop-color="#E8A33D" stop-opacity="0"/></radialGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8EEF0"/><stop offset="1" stop-color="#B9C9CE"/></linearGradient>
+   </defs>
+   <rect width="1440" height="360" fill="url(#sky)"/>
+   <g fill="#F4EBD9" opacity=".7"><circle cx="90" cy="50" r="2"/><circle cx="182" cy="88" r="1.7"/><circle cx="316" cy="42" r="1.5"/><circle cx="456" cy="75" r="2"/><circle cx="602" cy="33" r="1.4"/><circle cx="760" cy="65" r="1.6"/><circle cx="1015" cy="41" r="1.8"/><circle cx="1210" cy="75" r="1.5"/><circle cx="1345" cy="34" r="2"/></g>
+   <circle cx="1180" cy="73" r="29" fill="#F4EBD9" opacity=".82"/><circle cx="1192" cy="63" r="28" fill="#1A3B4B"/>
+   <path d="M0 222 Q180 162 350 222 T700 212 T1060 205 T1440 222V360H0Z" fill="#173344"/>
+   <path d="M0 260 Q220 205 420 256 T850 250 T1200 230 T1440 255V360H0Z" fill="#244958"/>
+   <!-- distant pine silhouettes -->
+   <g class="far-pines" fill="#102A39" opacity=".96">
+    <path d="M70 275l42-83 42 83h-24l35 55H61l33-55zM230 274l31-67 31 67h-18l26 43h-77l25-43zM1270 273l45-93 45 93h-26l34 57h-108l35-57zM1380 274l27-60 27 60h-15l22 40h-68l22-40z"/>
+    <path d="M900 270l39-82 39 82h-22l30 53h-94l30-53z"/>
+   </g>
+   <!-- house light aura -->
+   <ellipse class="window-aura" cx="725" cy="246" rx="245" ry="105" fill="url(#windowGlow)" opacity=".5"/>
+   <!-- original winter house -->
+   <path d="M520 211l205-117 205 117v130H520z" fill="#132B3A" stroke="#0B1B2A" stroke-width="5"/>
+   <path d="M488 215L725 78l236 137-18 13L725 106 506 228z" fill="#D8E3E3"/>
+   <path d="M518 218l207-120 207 120" fill="none" stroke="#F4EBD9" stroke-width="5" opacity=".8"/>
+   <rect x="570" y="229" width="70" height="83" fill="#1F4E5F" stroke="#0B1B2A" stroke-width="5"/>
+   <path d="M605 229v83M570 270h70" stroke="#A5BDC4" stroke-width="3"/>
+   <rect x="695" y="206" width="72" height="69" rx="2" fill="#E8A33D" stroke="#5B3C22" stroke-width="5"/>
+   <path d="M731 207v68M696 240h70" stroke="#7E5525" stroke-width="3"/>
+   <rect x="814" y="229" width="70" height="83" fill="#1F4E5F" stroke="#0B1B2A" stroke-width="5"/>
+   <path d="M849 229v83M814 270h70" stroke="#A5BDC4" stroke-width="3"/>
+   <path d="M705 346v-58q0-28 20-28t20 28v58" fill="#0E1B2C" stroke="#0A1722" stroke-width="4"/>
+   <circle cx="757" cy="317" r="4" fill="#E8A33D"/>
+   <!-- foreground drift -->
+   <path d="M0 315Q175 274 365 313T742 310T1095 295T1440 315V360H0Z" fill="url(#snow)"/>
+   <path d="M0 330Q220 301 430 332T870 325T1230 318T1440 333" fill="none" stroke="#F4EBD9" stroke-width="4" opacity=".8"/>
+   <!-- foreground pine silhouettes -->
+   <g fill="#0E2432"><path d="M75 360l38-78 38 78zM104 325h18v35h-18zM1280 360l46-95 46 95zM1317 325h18v35h-18z"/></g>
+   <g stroke="#F4EBD9" stroke-width="2" opacity=".35"><path d="M260 128l5 12m-6-6h12M1070 132l5 12m-6-6h12M980 70l4 10m-5-5h10"/></g>
+  </svg>
+  <div class="scene-copy"><div class="kicker" id="sceneKicker">A winter literary adventure</div><h1 id="sceneTitle">The Snowbound Story Case</h1><p id="sceneSubtitle">A quiet house. A curious mystery. Four skills that can light the way.</p></div>
+ </section>
+ <main class="content-panel" id="mainContent" tabindex="-1" aria-live="off"></main>
+ <div class="footer-note">Original winter mystery • No accounts, ads, tracking, or outside links • Works offline after the file is saved</div>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" role="presentation">
+ <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1" id="modal">
+  <div class="modal-head"><div><div class="eyebrow">Investigator reference</div><h2 id="modalTitle">Field Guide</h2></div><button class="close-btn" id="closeModal" type="button" aria-label="Close field guide">×</button></div>
+  <div id="modalContent"></div>
+ </section>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+const owl = `<svg class="guide-owl" viewBox="0 0 100 100" role="img" aria-label="Tavi the owl, your story guide"><path d="M23 38Q18 12 35 23L50 34 65 23Q82 12 77 38L80 61Q77 83 50 86Q23 83 20 61Z" fill="#1F4E5F" stroke="#E8A33D" stroke-width="3" stroke-linejoin="round"/><path d="M28 48Q28 33 41 34Q49 35 50 48Q51 35 59 34Q72 33 72 48Q72 66 50 70Q28 66 28 48Z" fill="#F4EBD9"/><circle cx="40" cy="49" r="7" fill="#0E1B2C"/><circle cx="60" cy="49" r="7" fill="#0E1B2C"/><circle cx="42" cy="47" r="2" fill="#FFFFFF"/><circle cx="62" cy="47" r="2" fill="#FFFFFF"/><path d="M46 58l4 5 4-5" fill="#E8A33D" stroke="#B5432B" stroke-width="1.5"/><path d="M33 77Q50 87 67 77L72 89H28Z" fill="#B5432B" stroke="#E8A33D" stroke-width="2"/><path d="M38 83l-2 7m26-7 2 7" stroke="#E8A33D" stroke-width="3" stroke-linecap="round"/></svg>`;
+
+const originalPassage = `Rowan set the lantern on the table, checked the window latch, and wrote a short list of supplies. A branch tapped against the glass. Rowan paused, listened, and waited for another sound. Outside, snow gathered along the path while the wind rattled the shutters. When the lantern flickered, Rowan checked the battery pack before asking for help.`;
+
+const missions = [
+ {id:'characters',num:'01',title:'Character Files',short:'Who is who?',objective:'Identify character roles and traits, and explain how characters can change.',focus:'Character types',badge:'Character Detective',cards:[
+  ['Protagonist','The central character whose goal or problem drives the story.','Rowan is the protagonist because the winter-house mystery follows Rowan’s choices.'],
+  ['Antagonist','A character or force that works against the protagonist’s goal. An antagonist is not always “evil.”','In a different story, a rival who tries to keep Rowan from solving the mystery could be the antagonist.'],
+  ['Flat character','A character with only one or two main traits; the reader does not learn many layers about them.','A delivery helper who is only shown as cheerful and helpful may be flat.'],
+  ['Round character','A character with several traits, feelings, and motivations; the reader sees different sides of them.','Rowan can be careful, curious, nervous, and brave at different moments, making Rowan round.'],
+  ['Static character','A character who stays mostly the same from beginning to end.','A neighbor who is patient in every scene and does not change is static.'],
+  ['Dynamic character','A character who changes or learns something important during the story.','If Rowan begins unsure and learns to trust careful problem-solving, Rowan is dynamic.'],
+  ['Minor character','A character who appears briefly or has a smaller role in the events.','A mail carrier who appears for one scene and delivers a clue is a minor character.'],
+  ['Sympathetic character','A character readers understand, care about, or feel concern for. A sympathetic character can still make mistakes.','A worried neighbor who has lost an important keepsake may be sympathetic.']
+ ],questions:[
+  q('The story follows Rowan’s goal and the choices Rowan makes. What character role does Rowan have?',['Antagonist','Protagonist','Minor character','Static character'],1,'The protagonist is the central character whose goal drives the story. Rowan is at the center of this mystery.','Look for the character the story mostly follows.'),
+  q('A rival keeps trying to stop the main character from solving a problem. What role is the rival playing?',['Protagonist','Sympathetic character','Antagonist','Round character'],2,'An antagonist works against the protagonist’s goal. The antagonist does not have to be a villain.','Which role creates opposition for the main character?'),
+  q('A helper appears in one short scene, gives the main character a note, and does not return. This helper is most likely a…',['Minor character','Round character','Dynamic character','Protagonist'],0,'A minor character has a smaller role and may appear only briefly.','Think about how important this character is to the whole story.'),
+  q('A character is shown only as cheerful and polite. The reader does not learn much else about them. Which description fits best?',['Round','Flat','Dynamic','Sympathetic'],1,'A flat character has few details or traits. The reader sees only a small part of who they are.','Does the reader see many layers, or only one or two traits?'),
+  q('A character is sometimes confident, sometimes worried, and sometimes generous. The story reveals several different sides of this character. The character is…',['Flat','Static','Round','Minor'],2,'A round character has multiple traits, feelings, or motivations.','Several sides of a character suggest depth.'),
+  q('A character is impatient at the beginning and remains impatient at the end. The character has not really changed. This character is…',['Dynamic','Static','Round','Protagonist'],1,'A static character stays mostly the same throughout the story.','Ask whether the character changes in an important way.'),
+  q('A character starts out afraid to ask for help but learns to speak up when it matters. This character is…',['Static','Flat','Minor','Dynamic'],3,'A dynamic character changes or learns something important.','Look for a meaningful change from beginning to end.'),
+  q('Readers feel concerned for a character who is lonely and trying hard to do the right thing. Which word describes how readers may feel about this character?',['Antagonist','Sympathetic','Static','Flat'],1,'A sympathetic character is one readers understand, care about, or feel concern for.','This word describes the reader’s response to the character.')
+ ],stretch:q('A character can be round AND static. Why?',['Round describes how many sides we learn about; static describes whether the character changes.','Round means the character changes; static means the character has one trait.','The terms mean exactly the same thing.','A character can only be one type.'],0,'Round describes a character’s complexity. Static describes whether the character changes. They describe two different things.','Think: one term describes depth; the other describes change.')},
+ {id:'conflicts',num:'02',title:'Conflict Radar',short:'What is the struggle?',objective:'Classify internal and external conflicts and explain what force creates the struggle.',focus:'Conflict types',badge:'Conflict Tracker',cards:[
+  ['Character vs. self','INTERNAL conflict: a struggle inside a character’s thoughts, feelings, or decisions.','Rowan wonders whether to admit being frightened or keep pretending everything is fine.'],
+  ['Character vs. character','EXTERNAL conflict: a struggle between two or more characters.','Two neighbors disagree about who should lead the search for a missing lantern.'],
+  ['Character vs. society','EXTERNAL conflict: a struggle with rules, laws, expectations, or a group.','A character wants to enter a contest, but an unfair rule keeps them out.'],
+  ['Character vs. nature','EXTERNAL conflict: a struggle with weather, animals, or the natural environment.','Heavy snow blocks the path and makes travel difficult.'],
+  ['Character vs. technology','EXTERNAL conflict: a struggle involving a machine, device, or technology.','The lantern’s battery pack stops working just before the winter display.'],
+  ['Character vs. supernatural','EXTERNAL conflict: a struggle with a ghost, magical force, or something beyond the natural world.','A character must solve a mystery after a ghostly voice answers from an empty room.']
+ ],questions:[
+  q('Rowan feels torn between admitting being scared and pretending to be brave. Which conflict is this?',['Character vs. nature','Character vs. self','Character vs. society','Character vs. technology'],1,'This is internal because the struggle is happening inside Rowan’s thoughts and feelings.','Is the obstacle inside the character or outside the character?'),
+  q('Two cousins argue about who should lead the search for the missing lantern. Which conflict is this?',['Character vs. character','Character vs. self','Character vs. nature','Character vs. supernatural'],0,'The struggle is between two people, so it is character vs. character.','Look at who or what is in conflict.'),
+  q('A student wants to enter the winter display contest, but a rule unfairly prevents students from the north side of town from entering. Which conflict is this?',['Character vs. technology','Character vs. society','Character vs. self','Character vs. nature'],1,'The character is struggling against a rule or system, which is character vs. society.','Rules and group expectations point toward which category?'),
+  q('Wind knocks down signs and deep snow covers the path the character needs to travel. Which conflict is this?',['Character vs. character','Character vs. technology','Character vs. nature','Character vs. society'],2,'Weather and the natural environment create the obstacle.','Which outside force is causing the problem?'),
+  q('The automatic door lock stops responding, leaving the character unable to open the door. Which conflict is this?',['Character vs. technology','Character vs. self','Character vs. society','Character vs. supernatural'],0,'A device or machine creates the struggle, so it is character vs. technology.','The obstacle is a machine or device.'),
+  q('A character hears a ghostly voice from an empty hallway and must solve its riddle. Which conflict is this?',['Character vs. nature','Character vs. character','Character vs. supernatural','Character vs. society'],2,'A ghost or magical force is supernatural, so the conflict is character vs. supernatural.','Is the force part of the ordinary natural world?')
+ ],stretch:q('A character feels guilty about ignoring a warning AND must cross a frozen river. Which answer best describes the conflicts?',['Only character vs. self','Only character vs. nature','Both character vs. self and character vs. nature','Character vs. technology and society'],2,'A story can include more than one conflict. Guilt is internal; the frozen river is an outside natural obstacle.','Name the inner struggle and the outside obstacle separately.')},
+ {id:'plot',num:'03',title:'Plot Path',short:'How does it unfold?',objective:'Recognize the five parts of a plot diagram and place story events in sequence.',focus:'Plot diagram',badge:'Plot Navigator',cards:[
+  ['Exposition','The beginning: introduces the characters, setting, and starting situation.','We meet Rowan at Pine Lantern House on a snowy evening.'],
+  ['Rising action','Events and complications that build the problem and increase tension.','The lantern flickers, the wind grows stronger, and Rowan discovers the backup battery is missing.'],
+  ['Climax','The turning point or most intense moment, when the main problem reaches its peak.','Rowan must choose whether to follow the final clue into the dark storage room.'],
+  ['Falling action','Events after the climax that show the problem beginning to settle.','Rowan finds the battery and restores the lantern.'],
+  ['Resolution','The ending: the main problem is settled and the story comes to a close.','The winter display glows again, and Rowan feels proud of solving the mystery.']
+ ],questions:[
+  q('Which plot part introduces Rowan, Pine Lantern House, and the snowy evening?',['Climax','Exposition','Falling action','Resolution'],1,'Exposition introduces the characters, setting, and starting situation.','Which part helps readers get oriented at the beginning?'),
+  q('The lantern flickers, the battery is missing, and each clue creates a new problem. Which plot part is this?',['Rising action','Resolution','Exposition','Falling action'],0,'Rising action builds the problem through events and complications.','The story’s tension is building.'),
+  q('Rowan reaches the storage room and must make the most important choice of the story. This moment is most likely the…',['Exposition','Falling action','Climax','Resolution'],2,'The climax is the turning point or most intense moment.','Look for the biggest turning point.'),
+  q('After the turning point, Rowan finds the battery and the lantern begins to glow again. Which plot part is this?',['Rising action','Falling action','Exposition','Climax'],1,'Falling action shows what happens after the climax as the problem begins to settle.','This happens after the highest-tension moment.'),
+  q('The winter display is glowing, the neighbors return, and the mystery is solved. Which plot part is this?',['Climax','Rising action','Exposition','Resolution'],3,'The resolution closes the story and settles the main problem.','Which part gives the story its ending?')
+ ],stretch:q('Which statement best explains how the climax and resolution are different?',['The climax introduces characters; the resolution builds tension.','The climax is the turning point; the resolution shows how the problem is settled.','They are two names for the same plot part.','The resolution always happens before the climax.'],1,'The climax is the most intense turning point. The resolution is the ending where the main problem is settled.','Think “turning point” versus “ending.”')},
+ {id:'evidence',num:'04',title:'Evidence Lab',short:'Which clue proves it?',objective:'Choose relevant, specific text evidence and explain how it supports an answer using RACE.',focus:'Text evidence + RACE',badge:'Evidence Expert',cards:[
+  ['Strong text evidence','A specific detail or short quotation that directly supports the answer or claim.','For the claim “Rowan is observant,” the detail that Rowan pauses and listens after hearing a tap is strong evidence.'],
+  ['Weak or unrelated evidence','A detail that is too general, does not clearly support the claim, or is off-topic.','“It was winter” does not prove Rowan is observant. The detail may be true but not useful for that claim.'],
+  ['Accurate paraphrase','Restating a detail in your own words while keeping the original meaning.','The text says Rowan checks the window latch. A paraphrase: Rowan makes sure the window is secure.'],
+  ['RACE','Restate the question, Answer it, Cite evidence, and Explain how the evidence supports the answer.','The explanation is important: it tells how the evidence connects to the answer.']
+ ],questions:[
+  q('Claim: Rowan is observant. Which detail from the passage is the strongest evidence?',['The room is in a house on a winter night.','Rowan pauses, listens, and waits after hearing a branch tap the glass.','The lantern is on the table.','Rowan writes a short list of supplies.'],1,'This detail shows Rowan noticing a sound and paying attention before acting. It directly supports “observant.”','Choose the detail that shows Rowan noticing and investigating something.'),
+  q('Claim: The weather makes Rowan’s job more difficult. Which detail is strongest evidence?',['Rowan writes a list of supplies.','The lantern is on a table.','Snow gathers along the path while wind rattles the shutters.','Rowan asks for help.'],2,'The snow and wind are specific weather details that make the task harder.','Choose the detail that describes the weather causing an obstacle.'),
+  q('Claim: Rowan prepares carefully. Which detail is the WEAKEST support for this claim?',['Rowan checks the window latch.','Rowan writes a short list of supplies.','Rowan checks the battery pack when the lantern flickers.','A branch taps against the glass.'],3,'The branch tapping is an event Rowan notices, but by itself it does not show that Rowan prepares carefully. The other choices show preparation or checking.','Which detail does not show Rowan planning, checking, or getting ready?'),
+  q('Claim: Rowan is careful. Evidence: Rowan checks the window latch and writes a list of supplies. Which explanation best connects the evidence to the claim?',['This proves Rowan is careful because the story takes place in winter.','This shows Rowan checks important details and plans ahead before acting.','This is evidence because the sentence has many words.','This means Rowan is the only character in the story.'],1,'A strong explanation tells why the selected detail supports the claim. Checking and planning are actions that show care.','An explanation should connect the action in the evidence to the word “careful.”')
+ ],stretch:q('You answered, “Rowan is prepared.” Which RACE explanation is strongest after citing the list and the checked window latch?',['The list is on the table.','This matters because making a list and checking the latch show Rowan thinks ahead and checks for problems.','The story is about a house.','I like Rowan.'],1,'The strongest explanation interprets the evidence and connects it directly to the answer.','Explain what the actions reveal, not just what happened.')}
+];
+
+const finalQuestions = [
+ q('Which statement about a dynamic character is correct?',['The character appears in only one scene.','The character changes or learns something important.','The character always opposes the protagonist.','The character has only one trait.'],1,'Dynamic characters change or learn something important during the story.','Look for a meaningful change.'),
+ q('A character wants to solve a problem but feels too nervous to speak up. Which conflict is strongest?',['Character vs. self','Character vs. nature','Character vs. technology','Character vs. society'],0,'The struggle is happening inside the character’s feelings and decisions.','The obstacle is the character’s own worry.'),
+ q('Which event is most likely the climax?',['The story introduces the main character and setting.','Several small problems begin to build.','The character faces the most important turning point.','The story shows how everything is settled afterward.'],2,'The climax is the turning point or most intense moment.','Which event changes what happens next?'),
+ q('Claim: The character is persistent. Which evidence would best support this claim?',['The character’s coat is blue.','The character tries three different ways to solve the problem after the first attempt fails.','The room has two windows.','The story happens in December.'],1,'Trying several ways after a setback directly supports persistence.','Look for an action that shows not giving up.')
+];
+function q(question, choices, answer, why, hint){return {question,choices,answer,why,hint};}
+
+const state={view:'home',missionIndex:0,questionIndex:0,questions:[],inProgress:false,pausedFrom:'intro',stretchInserted:false,streak:0,firstTryStreak:0,attempts:0,answered:false,chosen:null,wrongChoices:[],score:0,totalFirstTry:0,totalRetried:0,totalMissed:0,completed:[],stats:{},sound:false,replay:false,finalIndex:0,finalQuestions:[],finalStats:{first:0,retired:0,missed:0},sessionDone:false};
+missions.forEach(m=>state.stats[m.id]={first:0,retired:0,missed:0,answered:0,stretch:false});
+const main=$('#mainContent'), sceneTitle=$('#sceneTitle'), sceneKicker=$('#sceneKicker'), sceneSubtitle=$('#sceneSubtitle');
+let lastFocus=null;
+
+function cloneShuffle(arr){const a=arr.map(x=>({...x,choices:[...x.choices]}));for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function setScene(kicker,title,subtitle){sceneKicker.textContent=kicker;sceneTitle.textContent=title;sceneSubtitle.textContent=subtitle;}
+function setView(view){state.view=view;render();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+function playTone(kind='good'){if(!state.sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.connect(gain);gain.connect(ctx.destination);osc.type='sine';const now=ctx.currentTime;osc.frequency.setValueAtTime(kind==='good'?660:250,now);osc.frequency.exponentialRampToValueAtTime(kind==='good'?880:180,now+.13);gain.gain.setValueAtTime(.055,now);gain.gain.exponentialRampToValueAtTime(.001,now+.17);osc.start(now);osc.stop(now+.18);osc.onended=()=>ctx.close();}catch(e){}}
+function boardProgress(){return Math.round(state.completed.length/4*100);}
+function goToBoard(){if(state.inProgress&&state.view!=='board')state.pausedFrom=state.view;setView('board');}
+function render(){
+ if(state.view==='home')return renderHome();
+ if(state.view==='board')return renderBoard();
+ if(state.view==='intro')return renderIntro();
+ if(state.view==='study')return renderStudy();
+ if(state.view==='quiz')return renderQuiz();
+ if(state.view==='complete')return renderComplete();
+ if(state.view==='finalIntro')return renderFinalIntro();
+ if(state.view==='finalQuiz')return renderFinalQuiz();
+ if(state.view==='results')return renderResults();
+ main.innerHTML='<div class="end-state"><h2>Case notes are missing.</h2><p>Return to the case map to reopen your mission.</p><button class="btn btn-primary" id="safeHome">Go to case map</button></div>';
+ $('#safeHome').onclick=()=>setView('board');
+}
+function renderHome(){
+ setScene('A winter literary adventure','The Snowbound Story Case','A quiet house. A curious mystery. Four skills that can light the way.');
+ main.innerHTML=`<div class="hero-grid">
+  <section class="hero-story"><span class="tag gold">Bonus mission • Grade 5</span><h2>Can you solve the story before the snow settles?</h2>
+   <p class="lede">Step into the role of a Junior Story Investigator. Help Tavi the owl follow clues through an original winter mystery while you sharpen your ELA skills.</p>
+   <p>Choose carefully, get instant feedback, and earn lantern lights by showing what you know. There is no timer—thoughtful reading is the real superpower.</p>
+   <div class="btn-row"><button class="btn btn-primary" id="openCase">Open the case <span aria-hidden="true">→</span></button><button class="btn btn-quiet" id="howBtn">How to play</button></div>
+  </section>
+  <aside class="hero-side"><div class="guide-row">${owl}<div><div class="eyebrow" style="color:var(--gold)">Your guide</div><h3 style="margin:2px 0">Meet Tavi</h3></div></div><p>“A good investigator notices details, asks why, and chooses the clue that really proves an idea. Ready to investigate?”</p><span class="tag gold">Tavi’s reminder: Take your time.</span></aside>
+ </div>
+ <div class="rule"></div><div class="eyebrow">Four literary skills • one connected story</div>
+ <div class="objectives">
+  <div class="objective"><b>01 · Characters</b><span>Roles, traits, complexity, and change.</span></div>
+  <div class="objective"><b>02 · Conflict</b><span>Inside struggles and outside obstacles.</span></div>
+  <div class="objective"><b>03 · Plot</b><span>How story events build and resolve.</span></div>
+  <div class="objective"><b>04 · Evidence</b><span>Strong details, explanations, and RACE.</span></div>
+ </div>
+ <p class="small-note" style="margin-top:16px">This is an original winter mystery created for Home Alone Week. It uses new characters, scenes, and artwork—not movie characters or film imagery.</p>`;
+ $('#openCase').onclick=()=>setView('board');
+ $('#howBtn').onclick=()=>openModal('How to play',howToPlay());
+ focusMain();
+}
+function renderBoard(){
+ setScene('Investigation board','Choose your next clue','Complete each chapter to unlock the final case. Revisit completed missions any time.');
+ const tiles=missions.map((m,i)=>{
+  const done=state.completed.includes(i);const unlocked=i===0||state.completed.includes(i-1);const active=state.inProgress&&state.missionIndex===i;const status=done?'Completed':active?'Continue':unlocked?'Ready':'Locked';const blockedByActive=state.inProgress&&!active;
+  return `<button type="button" class="mission-tile ${done?'done':''}" data-mission="${i}" ${(!unlocked||(blockedByActive&&done))?'disabled':''} aria-label="${m.title}, ${status}">
+    <span class="mission-symbol">${done?'✓':m.num}</span><span class="mission-meta"><strong>${m.title}</strong><small>${m.short} · ${m.focus}</small></span><span class="mission-status">${status}</span></button>`;
+ }).join('');
+ const finalUnlocked=state.completed.length===4;
+ main.innerHTML=`<div class="panel-head"><div><div class="eyebrow">Your case map</div><h2>Four chapters. One final mystery.</h2><p class="lede">Each chapter begins with a quick review, then you’ll solve short challenges. The final case mixes all four skills.</p></div><span class="tag gold">${state.completed.length}/4 lanterns lit</span></div>
+ <div class="progress-wrap"><span class="progress-label">Case progress</span><div class="progress-track" role="progressbar" aria-label="Case progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${boardProgress()}"><div class="progress-fill" style="width:${boardProgress()}%"></div></div><span class="progress-count">${boardProgress()}%</span></div>
+ <div class="mission-grid">${tiles}</div>
+ <div class="chapter-banner" style="margin-top:16px"><div class="chapter-number"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3L24 15L37 15L26.5 23L30.5 36L20 28L9.5 36L13.5 23L3 15L16 15Z" fill="none" stroke="#E8A33D" stroke-width="2.8" stroke-linejoin="round"/><circle cx="20" cy="20" r="3" fill="#E8A33D"/></svg></div><div><strong>Final Case: The Last Lantern</strong><p>${finalUnlocked?'All four chapters are complete. Your mixed-skill challenge is ready.':'Finish all four chapters to unlock the final mystery.'}</p></div><div style="margin-left:auto"><button type="button" class="btn ${finalUnlocked?'btn-primary':'btn-quiet'}" id="finalEntry" ${finalUnlocked?'':'disabled'}>${finalUnlocked?'Enter final case':'Locked'}</button></div></div>
+ <div class="btn-row"><button class="btn btn-quiet" id="backHome">Back to title</button></div>`;
+ $$('[data-mission]').forEach(b=>b.onclick=()=>startMission(Number(b.dataset.mission),state.completed.includes(Number(b.dataset.mission))));
+ $('#finalEntry').onclick=()=>{if(finalUnlocked)setView('finalIntro')};$('#backHome').onclick=()=>setView('home');focusMain();
+}
+function startMission(i,replay=false){if(!replay&&state.inProgress&&i===state.missionIndex){state.replay=false;setView(state.pausedFrom||'intro');return;}state.missionIndex=i;state.replay=replay;state.inProgress=!replay;state.pausedFrom='intro';state.questions=cloneShuffle(missions[i].questions);state.questionIndex=0;state.stretchInserted=false;state.streak=0;state.firstTryStreak=0;state.attempts=0;state.answered=false;state.chosen=null;state.wrongChoices=[];setView('intro');}
+function renderIntro(){const m=missions[state.missionIndex];setScene(`Mission ${m.num} · ${m.focus}`,m.title,m.objective);main.innerHTML=`<div class="chapter-banner"><div class="chapter-number">${m.num}</div><div><div class="eyebrow" style="color:var(--gold)">${m.badge}</div><strong>${m.title}</strong><p>${m.objective}</p></div></div>
+ <div class="hero-grid"><div><h2>Before you investigate…</h2><p class="lede">Review the case notes first. You can open every clue card, take your time, and return to the notes during the challenge.</p><div class="objectives"><div class="objective"><b>Review</b><span>Open the definition cards and study the examples.</span></div><div class="objective"><b>Practice</b><span>Answer one question at a time with helpful feedback.</span></div></div></div><aside class="hero-side"><div class="guide-row">${owl}<div><div class="eyebrow" style="color:var(--gold)">Tavi’s tip</div><h3>Look for the clue that fits.</h3></div></div><p>“You can miss an answer and still make progress. Read the hint, think again, and keep going.”</p></aside></div>
+ <div class="btn-row"><button class="btn btn-primary" id="reviewNotes">Review the case notes <span aria-hidden="true">→</span></button><button class="btn btn-quiet" id="toMap">Back to case map</button></div>`;
+ $('#reviewNotes').onclick=()=>setView('study');$('#toMap').onclick=()=>setView('board');focusMain();}
+function renderStudy(){const m=missions[state.missionIndex];setScene(`Mission ${m.num} · Review`,m.title,'Open each clue card to reveal its definition and an original example.');
+ let cards=m.cards.map((c,i)=>`<details class="study-card"><summary>${c[0]}</summary><div class="study-content"><p>${c[1]}</p><p><span class="example-label">Example</span><br>${c[2]}</p></div></details>`).join('');
+ let extra='';
+ if(m.id==='plot')extra=`<div class="plot-visual"><svg viewBox="0 0 760 175" role="img" aria-label="Plot diagram with exposition, rising action, climax, falling action, and resolution"><path d="M25 145 C120 145 155 130 245 105 S365 28 410 26 S470 67 525 92 S655 137 735 140" fill="none" stroke="#E8A33D" stroke-width="5" stroke-linecap="round"/><path d="M25 145H735" stroke="#8BA0A8" stroke-width="2"/><g fill="#F4EBD9" font-size="15" font-family="Arial,sans-serif"><text x="22" y="166">Start</text><text x="680" y="166">End</text></g><g fill="#E8A33D" stroke="#0E1B2C" stroke-width="2"><circle cx="60" cy="141" r="6"/><circle cx="260" cy="100" r="6"/><circle cx="410" cy="26" r="7"/><circle cx="565" cy="106" r="6"/><circle cx="710" cy="139" r="6"/></g><g fill="#F4EBD9" font-size="14" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle"><text x="70" y="125">Exposition</text><text x="252" y="83">Rising action</text><text x="410" y="13">Climax</text><text x="566" y="87">Falling action</text><text x="694" y="120">Resolution</text></g></svg><div class="plot-legend"><span><b>Build</b> → rising action</span><span><b>Turn</b> → climax</span><span><b>Settle</b> → falling action + resolution</span></div></div>`;
+ if(m.id==='evidence')extra=`<div class="passage"><div class="passage-label">Original passage · The Snowbound Story</div>${originalPassage}</div>`;
+ main.innerHTML=`<div class="panel-head"><div><div class="eyebrow">Mission ${m.num} · Study notes</div><h2>Open the clue cards</h2><p class="lede">Tap each heading to reveal its meaning and example. Your challenge starts after you review the notes.</p></div><span class="tag gold">${m.cards.length} clue cards</span></div>${extra}<div class="study-grid">${cards}</div>
+ <div class="btn-row"><button class="btn btn-primary" id="startQuiz">I’m ready for the challenge <span aria-hidden="true">→</span></button><button class="btn btn-quiet" id="backIntro">Back</button></div>`;
+ $('#startQuiz').onclick=()=>{state.questionIndex=0;state.attempts=0;state.answered=false;state.chosen=null;state.wrongChoices=[];setView('quiz')};$('#backIntro').onclick=()=>setView('intro');focusMain();}
+function currentQuestion(){return state.questions[state.questionIndex]}
+function maybeStretch(){const m=missions[state.missionIndex];const st=state.stats[m.id];if(state.firstTryStreak>=2&&!state.stretchInserted&&m.stretch){state.questions.splice(state.questionIndex+1,0,{...m.stretch,stretch:true});state.stretchInserted=true;}}
+function renderQuiz(){const m=missions[state.missionIndex],qst=currentQuestion();setScene(`Mission ${m.num} · Challenge`,m.title,'Choose the best answer. Read the feedback before moving to the next clue.');
+ const total=state.questions.length;const progress=Math.round(state.questionIndex/total*100);
+ let options=qst.choices.map((c,i)=>{let cls='answer-btn';let disabled='';if(state.answered){disabled='disabled';if(i===qst.answer)cls+=' correct';else if(state.wrongChoices.includes(i))cls+=' incorrect';}else if(state.wrongChoices.includes(i)){cls+=' incorrect';disabled='disabled';}return `<button type="button" class="${cls}" data-answer="${i}" ${disabled}><span class="answer-letter">${String.fromCharCode(65+i)}</span><span>${c}</span></button>`}).join('');
+ let feedback='';if(state.chosen!==null){const correct=state.chosen===qst.answer;if(correct){feedback=`<div class="feedback good" role="status"><strong>${state.attempts===1?'Correct — excellent clue reading!':'You got it — persistence pays off!'}</strong><p>${qst.why}</p><button type="button" class="btn btn-primary" id="nextQuestion">${state.questionIndex===total-1?'Finish chapter':'Next clue →'}</button></div>`;}else if(!state.answered){feedback=`<div class="feedback try" role="status"><strong>Not quite. Look for a better clue.</strong><p class="hint">Tavi’s hint: ${qst.hint}</p><p>You have another try. Reread the question and compare the choices.</p></div>`;}else{feedback=`<div class="feedback" role="status"><strong>Here’s the best answer: ${String.fromCharCode(65+qst.answer)}.</strong><p>${qst.why}</p><button type="button" class="btn btn-primary" id="nextQuestion">${state.questionIndex===total-1?'Finish chapter':'Next clue →'}</button></div>`;}}
+ const streakBadge=state.firstTryStreak>=2&&!qst.stretch?'<span class="tag gold">Strong streak</span>':'';
+ main.innerHTML=`<div class="progress-wrap"><span class="progress-label">${m.title}</span><div class="progress-track" role="progressbar" aria-label="Chapter question progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><div class="progress-fill" style="width:${progress}%"></div></div><span class="progress-count">${state.questionIndex+1} of ${total}</span></div>
+ <div class="question-layout"><section class="question-card"><div class="question-top"><span class="question-counter">Clue ${String(state.questionIndex+1).padStart(2,'0')}</span><div>${streakBadge}${qst.stretch?'<span class="tag gold">Stretch clue</span>':''}</div></div>
+ ${qst.context?`<div class="question-context">${qst.context}</div>`:''}<h2 class="question-prompt">${qst.question}</h2><div class="answer-list">${options}</div>${feedback}</section>
+ <aside class="side-rail"><div class="rail-title">Your investigation</div><div class="rail-step"><span class="rail-dot">1</span><span>Read the whole question.</span></div><div class="rail-step"><span class="rail-dot">2</span><span>Compare each answer with the clue.</span></div><div class="rail-step"><span class="rail-dot">3</span><span>Use the explanation to learn.</span></div><div class="guide-tip">${owl}<p><strong>Tavi says:</strong> You do not lose points for taking your time. Strong readers think carefully.</p></div><button class="btn btn-quiet" id="reviewAgain" style="width:100%;margin-top:14px">Review notes</button></aside></div>
+ <div class="btn-row"><button class="btn btn-quiet" id="quitToMap">Return to case map</button></div>`;
+ $$('.answer-btn').forEach(b=>b.onclick=()=>selectAnswer(Number(b.dataset.answer)));
+ $('#nextQuestion')?.addEventListener('click',advanceQuestion);$('#reviewAgain').onclick=()=>openModal(`${m.title} · review`,quickReview(m));$('#quitToMap').onclick=goToBoard;focusMain();}
+function selectAnswer(choice){if(state.answered||state.wrongChoices.includes(choice))return;const qst=currentQuestion();state.attempts++;state.chosen=choice;
+ if(choice===qst.answer){state.answered=true;const st=state.stats[missions[state.missionIndex].id];st.answered++;if(!state.replay){if(state.attempts===1){state.score+=10;state.totalFirstTry++;st.first++;}else{state.score+=6;state.totalRetried++;st.retired++;}}state.streak++;if(state.attempts===1){state.firstTryStreak++;}else state.firstTryStreak=0;maybeStretch();playTone('good');}
+ else {state.wrongChoices.push(choice);state.streak=0;state.firstTryStreak=0;if(state.attempts>=2){state.answered=true;const st=state.stats[missions[state.missionIndex].id];st.answered++;if(!state.replay){state.totalMissed++;st.missed++;}playTone('bad');}else playTone('bad');}
+ renderQuiz();}
+function advanceQuestion(){if(state.questionIndex<state.questions.length-1){state.questionIndex++;state.attempts=0;state.answered=false;state.chosen=null;state.wrongChoices=[];renderQuiz();}else finishMission();}
+function finishMission(){const idx=state.missionIndex,m=missions[idx];if(!state.replay&&!state.completed.includes(idx))state.completed.push(idx);state.inProgress=false;setView('complete');}
+function renderComplete(){const m=missions[state.missionIndex],st=state.stats[m.id];setScene(`Mission ${m.num} · Complete`,`${m.badge} earned`,'One more lantern is glowing on the case map.');
+ const first=st.first, retried=st.retired, missed=st.missed;
+ main.innerHTML=`<div class="completion"><div><div class="eyebrow" style="color:var(--gold)">Chapter complete</div><h2>${m.title} · Case notes secured</h2><p>You practiced ${m.focus.toLowerCase()} and used explanations to strengthen your understanding.</p><span class="tag gold">${m.badge}</span></div><div class="badge-medal">${m.num}<br><span style="font:800 11px var(--sans);letter-spacing:.12em">LIT</span></div></div>
+ <div class="result-grid"><div class="result-box"><b>${first}</b><span>First-try correct</span></div><div class="result-box"><b>${retried}</b><span>Correct after another try</span></div><div class="result-box"><b>${missed}</b><span>Clues to review</span></div><div class="result-box"><b>${state.replay?'Review':state.score}</b><span>${state.replay?'Practice mode':'Total points so far'}</span></div></div>
+ <p class="lede">${missed===0?'You solved every clue in this chapter. Excellent work!':retried>0?'You used hints and kept thinking. That is how investigators improve.':'You completed the chapter. Revisit any clue card when you want another look.'}</p>
+ <div class="btn-row"><button class="btn btn-primary" id="continueMap">Back to case map →</button><button class="btn btn-quiet" id="reviewChapter">Review this chapter</button></div>`;
+ $('#continueMap').onclick=()=>setView('board');$('#reviewChapter').onclick=()=>{state.replay=true;state.questionIndex=0;state.attempts=0;state.chosen=null;state.answered=false;state.wrongChoices=[];state.questions=cloneShuffle(m.questions);state.stretchInserted=false;setView('study')};focusMain();}
+function renderFinalIntro(){setScene('Final case · Mixed clues','The Last Lantern','Four final clues will test how well you can connect the skills.');main.innerHTML=`<div class="chapter-banner"><div class="chapter-number"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3L24 15L37 15L26.5 23L30.5 36L20 28L9.5 36L13.5 23L3 15L16 15Z" fill="none" stroke="#E8A33D" stroke-width="2.8" stroke-linejoin="round"/><circle cx="20" cy="20" r="3" fill="#E8A33D"/></svg></div><div><div class="eyebrow" style="color:var(--gold)">Final investigation</div><strong>All four lanterns are lit.</strong><p>Now use character knowledge, conflict types, plot structure, and strong evidence together.</p></div></div><div class="hero-grid"><div><h2>Your final assignment</h2><p class="lede">Answer four mixed-skill questions. You’ll earn points for accurate answers and for using a second try when you need it.</p><ul style="font-size:16px;line-height:1.8;padding-left:22px"><li>There is no timer.</li><li>Each question includes a helpful explanation.</li><li>Your result shows what you know and what to review next.</li></ul><button class="btn btn-primary" id="beginFinal">Begin final case →</button></div><aside class="hero-side">${owl}<h3>One last reminder</h3><p>“Use what you learned. A strong answer is a claim supported by a clue that truly fits.”</p></aside></div>`;
+ $('#beginFinal').onclick=()=>{state.finalQuestions=cloneShuffle(finalQuestions);state.finalIndex=0;state.attempts=0;state.chosen=null;state.answered=false;state.wrongChoices=[];state.finalStats={first:0,retired:0,missed:0};setView('finalQuiz')};focusMain();}
+function renderFinalQuiz(){const qst=state.finalQuestions[state.finalIndex];setScene('Final case · Challenge','The Last Lantern','Connect the skills you practiced in the four chapters.');
+ let options=qst.choices.map((c,i)=>{let cls='answer-btn',disabled='';if(state.answered){disabled='disabled';if(i===qst.answer)cls+=' correct';else if(state.wrongChoices.includes(i))cls+=' incorrect';}else if(state.wrongChoices.includes(i)){cls+=' incorrect';disabled='disabled';}return `<button type="button" class="${cls}" data-final-answer="${i}" ${disabled}><span class="answer-letter">${String.fromCharCode(65+i)}</span><span>${c}</span></button>`}).join('');
+ let feedback='';if(state.chosen!==null){if(state.chosen===qst.answer){feedback=`<div class="feedback good" role="status"><strong>${state.attempts===1?'Correct — case clue solved!':'You got it — thoughtful retry!'}</strong><p>${qst.why}</p><button type="button" class="btn btn-primary" id="nextFinal">${state.finalIndex===3?'See my results':'Next final clue →'}</button></div>`;}else if(!state.answered){feedback=`<div class="feedback try" role="status"><strong>Not quite. Take another look.</strong><p class="hint">Tavi’s hint: ${qst.hint}</p><p>You have another try.</p></div>`;}else{feedback=`<div class="feedback" role="status"><strong>The best answer is ${String.fromCharCode(65+qst.answer)}.</strong><p>${qst.why}</p><button type="button" class="btn btn-primary" id="nextFinal">${state.finalIndex===3?'See my results':'Next final clue →'}</button></div>`;}}
+ main.innerHTML=`<div class="progress-wrap"><span class="progress-label">Final case</span><div class="progress-track" role="progressbar" aria-label="Final case progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="${state.finalIndex}"><div class="progress-fill" style="width:${state.finalIndex/4*100}%"></div></div><span class="progress-count">${state.finalIndex+1} of 4</span></div>
+ <section class="question-card"><div class="question-top"><span class="question-counter">Final clue ${state.finalIndex+1}</span><span class="tag gold">Mixed skills</span></div><h2 class="question-prompt">${qst.question}</h2><div class="answer-list">${options}</div>${feedback}</section><div class="btn-row"><button class="btn btn-quiet" id="finalBack">Return to case map</button></div>`;
+ $$('[data-final-answer]').forEach(b=>b.onclick=()=>selectFinalAnswer(Number(b.dataset.finalAnswer)));$('#nextFinal')?.addEventListener('click',advanceFinal);$('#finalBack').onclick=()=>setView('board');focusMain();}
+function selectFinalAnswer(choice){if(state.answered||state.wrongChoices.includes(choice))return;const qst=state.finalQuestions[state.finalIndex];state.attempts++;state.chosen=choice;if(choice===qst.answer){state.answered=true;if(state.attempts===1){state.score+=10;state.totalFirstTry++;state.finalStats.first++;}else{state.score+=6;state.totalRetried++;state.finalStats.retired++;}playTone('good');}else{state.wrongChoices.push(choice);if(state.attempts>=2){state.answered=true;state.totalMissed++;state.finalStats.missed++;}playTone('bad');}renderFinalQuiz();}
+function advanceFinal(){if(state.finalIndex<3){state.finalIndex++;state.attempts=0;state.chosen=null;state.answered=false;state.wrongChoices=[];renderFinalQuiz();}else{state.sessionDone=true;setView('results');}}
+function renderResults(){setScene('Case complete','The winter mystery is solved','You earned every lantern by using literary clues, evidence, and careful thinking.');
+ const totalAnswered=state.totalFirstTry+state.totalRetried+state.totalMissed;const accuracy=totalAnswered?Math.round((state.totalFirstTry+state.totalRetried)/totalAnswered*100):0;
+ const skills=missions.map((m,i)=>{const s=state.stats[m.id];const n=s.first+s.retired+s.missed;return {name:m.focus,pct:n?Math.round((s.first+s.retired)/n*100):0,first:s.first,retry:s.retired,miss:s.missed}});
+ const best=skills.slice().sort((a,b)=>b.pct-a.pct)[0];const review=skills.slice().sort((a,b)=>a.pct-b.pct)[0];
+ main.innerHTML=`<div class="completion"><div><div class="eyebrow" style="color:var(--gold)">Final results</div><h2>Case closed, Junior Investigator.</h2><p>You completed the four literary chapters and the final mixed-skill case. Your best work came from careful reading, not speed.</p><span class="tag gold">Snowbound Story Sleuth</span></div><div class="badge-medal">★<br><span style="font:800 11px var(--sans);letter-spacing:.12em">CASE</span></div></div>
+ <div class="result-grid"><div class="result-box"><b>${state.score}</b><span>Points earned</span></div><div class="result-box"><b>${accuracy}%</b><span>Questions solved</span></div><div class="result-box"><b>${state.totalFirstTry}</b><span>First-try answers</span></div><div class="result-box"><b>${state.totalRetried}</b><span>Successful retries</span></div></div>
+ <h3>Skill report</h3><p class="small-note">This shows how often you solved a question, including after a second try. It is a practice guide, not a grade.</p>
+ ${skills.map(s=>`<div class="skill-row"><span>${s.name}</span><div class="skill-track" role="progressbar" aria-label="${s.name} practice result" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pct}"><div class="skill-fill" style="width:${s.pct}%"></div></div><strong>${s.pct}%</strong></div>`).join('')}
+ <div class="chapter-banner" style="margin-top:18px"><div class="chapter-number"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3L24 15L37 15L26.5 23L30.5 36L20 28L9.5 36L13.5 23L3 15L16 15Z" fill="none" stroke="#E8A33D" stroke-width="2.8" stroke-linejoin="round"/><circle cx="20" cy="20" r="3" fill="#E8A33D"/></svg></div><div><strong>Your next step</strong><p>${review&&review.pct<100?`Revisit <b>${review.name}</b> for another practice round. Your strongest area was ${best.name}.`:`You solved every recorded clue. Replay a chapter to keep your skills sharp.`}</p></div></div>
+ <div class="btn-row"><button class="btn btn-primary" id="replayCase">Play again with a fresh question order</button><button class="btn btn-secondary" id="reviewWeak">Review ${review.name}</button><button class="btn btn-quiet" id="returnMap">Case map</button></div>
+ <p class="small-note" style="margin-top:14px">Your score and progress exist only while this page is open. Nothing is saved or sent anywhere.</p>`;
+ $('#replayCase').onclick=resetGame;$('#reviewWeak').onclick=()=>startMission(missions.findIndex(m=>m.focus===review.name),true);$('#returnMap').onclick=()=>setView('board');focusMain();}
+function resetGame(){state.view='board';state.missionIndex=0;state.questionIndex=0;state.questions=[];state.stretchInserted=false;state.streak=0;state.firstTryStreak=0;state.attempts=0;state.answered=false;state.chosen=null;state.wrongChoices=[];state.score=0;state.totalFirstTry=0;state.totalRetried=0;state.totalMissed=0;state.completed=[];state.inProgress=false;state.pausedFrom='intro';state.finalStats={first:0,retired:0,missed:0};state.sessionDone=false;missions.forEach(m=>state.stats[m.id]={first:0,retired:0,missed:0,answered:0,stretch:false});setView('board');}
+function focusMain(){setTimeout(()=>{const heading=main.querySelector('h2');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}else{main.focus({preventScroll:true});}},0);}
+function quickReview(m){return `<div class="study-grid">${m.cards.map(c=>`<article class="study-card" style="padding:14px 16px"><h3>${c[0]}</h3><p>${c[1]}</p><p><span class="example-label">Example</span><br>${c[2]}</p></article>`).join('')}</div><p class="small-note">Close this guide to return to the same question. Your answer attempt has not been reset.</p>`;}
+function howToPlay(){return `<p class="lede">You are a Junior Story Investigator. Help Tavi solve a new winter mystery by using four ELA skills.</p><ol style="font-size:16px;line-height:1.8;padding-left:22px"><li><b>Review:</b> Open the clue cards before each chapter.</li><li><b>Choose:</b> Select the best answer to each question.</li><li><b>Learn:</b> Read feedback and hints. You can try twice.</li><li><b>Progress:</b> Light all four lanterns, then solve the final case.</li></ol><p><b>Scoring:</b> 10 points for a first-try correct answer; 6 points for a correct answer after a retry. No points are awarded or removed for speed. A missed clue still teaches you something.</p><p><b>Adaptive support:</b> A wrong answer reveals a hint. Two first-try correct answers in a row can unlock an optional stretch clue.</p><p><b>Privacy:</b> No account, name, tracking, or internet connection is needed. Progress stays in this browser tab and disappears when you close or refresh it.</p>`;}
+function styleGuide(){return `<h3>Visual reference sheet</h3><p class="small-note">Use these tokens when adding future screens, illustrations, or activities.</p><div class="palette"><div class="swatch"><div class="swatch-color" style="background:#0E1B2C"></div><div class="swatch-label">Midnight<br>#0E1B2C</div></div><div class="swatch"><div class="swatch-color" style="background:#1F4E5F"></div><div class="swatch-label">Pine Teal<br>#1F4E5F</div></div><div class="swatch"><div class="swatch-color" style="background:#E8A33D"></div><div class="swatch-label">Lantern Gold<br>#E8A33D</div></div><div class="swatch"><div class="swatch-color" style="background:#F4EBD9"></div><div class="swatch-label">Winter Cream<br>#F4EBD9</div></div><div class="swatch"><div class="swatch-color" style="background:#B5432B"></div><div class="swatch-label">Brick<br>#B5432B</div></div></div><table class="token-table"><tr><th>Typography</th><td>Georgia for cinematic titles; system sans-serif for clear student reading. Body copy 16–18px minimum.</td></tr><tr><th>Layout</th><td>Wide winter scene above; calm cream panel below; 8px spacing rhythm; 10–18px radii; one primary action per screen.</td></tr><tr><th>Illustration</th><td>Layered silhouette landscapes, simple geometric forms, rounded 2–3px strokes, flat fills, one warm window glow, no photo textures or borrowed characters.</td></tr><tr><th>Icon rules</th><td>Consistent line weight, rounded ends, clear silhouettes; pair icons with words. Tavi’s owl silhouette stays in the same proportions and scarf palette.</td></tr><tr><th>Motion</th><td>180ms fade/translate transitions; animate transform and opacity only. Reduced-motion preference disables movement.</td></tr><tr><th>Voice</th><td>Warm, curious, precise, and encouraging. Praise careful reasoning and persistence—not speed.</td></tr></table><p><b>Illustration prompt for future art:</b> “Original cinematic winter-night neighborhood, layered pine silhouettes, snow drifts, cozy small house with one warm amber window, deep navy and teal atmosphere, simplified geometric shapes, restrained cream highlights, no people, no logos, no recognizable film elements.”</p>`;}
+function openModal(title,content){lastFocus=document.activeElement;$('#modalTitle').textContent=title;$('#modalContent').innerHTML=content;$('#modalBackdrop').classList.add('open');$('#modal').focus();$('#closeModal').focus();}
+function closeModal(){ $('#modalBackdrop').classList.remove('open');if(lastFocus&&lastFocus.focus)lastFocus.focus(); }
+$('#fieldGuideBtn').onclick=()=>openModal('Visual Field Guide',styleGuide());
+$('#soundBtn').onclick=()=>{state.sound=!state.sound;$('#soundBtn').textContent=`Sound: ${state.sound?'On':'Off'}`;$('#soundBtn').setAttribute('aria-pressed',String(state.sound));if(state.sound)playTone('good');};
+$('#mapBtn').onclick=goToBoard;$('#closeModal').onclick=closeModal;$('#modalBackdrop').addEventListener('click',e=>{if(e.target===$('#modalBackdrop'))closeModal()});document.addEventListener('keydown',e=>{if(!$('#modalBackdrop').classList.contains('open'))return;if(e.key==='Escape'){closeModal();return;}if(e.key==='Tab'){const f=$$('#modal button, #modal summary, #modal a, #modal [tabindex]:not([tabindex="-1"])').filter(el=>!el.disabled);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+render();
+})();
+</script>
+</body>
+</html>
